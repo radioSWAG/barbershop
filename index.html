@@ -3,9 +3,13 @@
   КАК МЕНЯТЬ ДАННЫЕ (открой файл в любом текстовом редакторе, поиск — Ctrl+F):
   - Номер WhatsApp: замени везде 77000000000 (только цифры, без + и пробелов).
   - Телефон для звонка: замени +77000000000 и надпись +7 700 000 00 00.
-  - Адрес: найди «Мангилик Ел».
+  - Адрес: найди «Мангилик Ел». Часы работы: найди «10:00».
   - Цены: найди знак ₸.
-  - Барберы: раздел <section id="barbers">. Имя есть в заголовке, в кнопке и в ссылке WhatsApp.
+  - Барберы: найди имя (например, «Арман») и замени во всех местах,
+    в том числе внутри ссылки WhatsApp. Там имя стоит в форме «к Арману».
+    %20 в ссылке означает пробел, его не трогай.
+    Поменяй и букву в «зеркале» (class="barber__mirror") на первую букву имени.
+  - Цвета: блок :root в начале <style>.
 -->
 <html lang="ru">
 <head>
@@ -13,25 +17,228 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Barber Astana — барбершоп в Астане</title>
   <meta name="description" content="Барбершоп в Астане: мужские стрижки, борода, бритьё. Запись в WhatsApp.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@700;800&family=Golos+Text:wght@400;600&display=swap">
+  <style>
+    :root {
+      --cobalt: #1d3fa8;
+      --ink: #14213d;
+      --enamel: #f3f6f8;
+      --white: #ffffff;
+      --red: #c8312b;
+      --sky: #d3e6f8;
+      --slate: #4d5a73;
+      --line: #c5ced9;
+      --display: "Alumni Sans", "Arial Narrow", "Roboto Condensed", sans-serif;
+      --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; scroll-padding-bottom: 96px; }
+
+    body {
+      background: var(--enamel);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+    .hero a:focus-visible, .contacts a:focus-visible { outline-color: var(--white); }
+
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; }
+    h1 { font-size: clamp(3.6rem, 17vw, 8rem); line-height: .9; max-width: 8em; }
+    h2 { font-size: clamp(2.8rem, 11vw, 4.5rem); margin-bottom: 24px; }
+    h3 { font-size: 1.9rem; }
+
+    /* Шапка */
+    .header { position: sticky; top: 0; z-index: 10; background: var(--white); }
+    .header .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-family: var(--display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* Кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 12px 24px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn--red { min-height: 44px; padding: 8px 18px; background: var(--red); color: var(--white); }
+    .btn--white { width: 100%; background: var(--white); color: var(--cobalt); }
+    .btn--line { width: 100%; border-color: var(--ink); }
+    .btn:hover { text-decoration: underline; }
+
+    /* Первый экран */
+    .hero { background: var(--cobalt); color: var(--white); padding: 48px 0 40px; }
+    .hero__text { max-width: 30em; margin: 20px 0 28px; color: var(--sky); font-size: 1.1rem; }
+    .hero__info { margin-top: 24px; font-style: normal; color: var(--sky); }
+    .hero__nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
+    .hero__nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+    /* Барберский столб: движущиеся полосы */
+    .pole {
+      height: 22px;
+      overflow: hidden;
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+    }
+    .pole::before {
+      content: "";
+      display: block;
+      width: calc(100% + 112px);
+      height: 100%;
+      margin-left: -104px;
+      background: repeating-linear-gradient(90deg,
+        var(--red) 0 24px, var(--white) 24px 48px,
+        var(--cobalt) 48px 72px, var(--white) 72px 96px);
+      transform: skewX(-35deg);
+      animation: pole 6s linear infinite;
+    }
+    @keyframes pole {
+      from { transform: translateX(0) skewX(-35deg); }
+      to { transform: translateX(96px) skewX(-35deg); }
+    }
+
+    .section { padding: 56px 0; }
+
+    /* Прейскурант */
+    .prices { list-style: none; border-top: 3px solid var(--ink); }
+    .price { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .price__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 8px; }
+    .price h3 { min-width: 0; }
+    .price__dots { flex: 1; min-width: 12px; margin-bottom: 5px; border-bottom: 3px dotted var(--line); }
+    .price strong {
+      font-family: var(--display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--red);
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .price p { margin-top: 6px; color: var(--slate); }
+
+    /* Барберы: аватар в форме арочного зеркала */
+    .barbers-section { background: var(--white); }
+    .barbers { display: grid; gap: 40px; list-style: none; }
+    .barber {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      gap: 16px;
+    }
+    .barber__mirror {
+      display: grid;
+      place-items: center;
+      height: 128px;
+      border: 4px solid var(--ink);
+      border-radius: 48px 48px 6px 6px;
+      background: var(--sky);
+      font-family: var(--display);
+      font-size: 3.6rem;
+      font-weight: 800;
+    }
+    .barber p { margin-top: 8px; color: var(--slate); }
+    .barber .btn { grid-column: 1 / -1; }
+
+    /* Контакты */
+    .contacts { background: var(--ink); color: var(--white); font-style: normal; }
+    .contacts dl { margin-bottom: 28px; }
+    .contacts dt { color: var(--sky); font-size: .95rem; }
+    .contacts dd { margin-bottom: 16px; font-size: 1.25rem; }
+    .contacts dd a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* Подвал: запас снизу, чтобы кнопка WhatsApp ничего не закрывала */
+    .footer {
+      padding: 24px 0 calc(100px + env(safe-area-inset-bottom, 0px));
+      color: var(--slate);
+      font-size: .9rem;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 20;
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: #25d366;
+      color: #0b2e17;
+      box-shadow: 0 4px 14px rgba(20, 33, 61, .35);
+    }
+
+    .whatsapp:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
+
+    /* Крупный шрифт на узком экране: шапка не закреплена и не закрывает текст */
+    @media (max-width: 18em) {
+      html { scroll-padding-top: 0; }
+      .header { position: static; }
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 88px 0 72px; }
+      .btn--white { width: auto; }
+      .section { padding: 88px 0; }
+      .prices { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+      .barbers { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .barber { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+      .barber__mirror { width: 140px; height: 180px; border-radius: 70px 70px 6px 6px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pole::before { animation: none; }
+    }
+  </style>
 </head>
 <body>
 
   <header class="header">
-    <div class="container header__inner">
-      <a class="logo" href="#top">Barber <span>Astana</span></a>
-      <a class="btn btn--small" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener">Записаться</a>
+    <div class="container">
+      <a class="logo" href="#top">Barber Astana</a>
+      <a class="btn btn--red" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20стрижку." target="_blank" rel="noopener">Записаться</a>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="container">
-        <p class="hero__city">Барбершоп в Астане</p>
         <h1>Стрижка, которая держит форму</h1>
-        <p class="hero__text">Мужские стрижки, борода и бритьё опасной бритвой. Без очередей — по записи.</p>
-        <a class="btn" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener">Записаться в WhatsApp</a>
-        <p class="hero__address">пр. Мангилик Ел, 00 · ежедневно 10:00–22:00</p>
+        <p class="hero__text">Барбершоп в Астане. Мужские стрижки, борода и бритьё опасной бритвой по записи.</p>
+        <a class="btn btn--white" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20стрижку." target="_blank" rel="noopener">Записаться в WhatsApp</a>
+        <address class="hero__info">пр. Мангилик Ел, 00<br>Ежедневно с 10:00 до 22:00</address>
         <nav class="hero__nav" aria-label="Разделы страницы">
           <a href="#services">Услуги</a>
           <a href="#barbers">Барберы</a>
@@ -40,79 +247,84 @@
       </div>
     </section>
 
+    <div class="pole" aria-hidden="true"></div>
+
     <section class="section" id="services">
       <div class="container">
         <h2>Услуги и цены</h2>
-        <ul class="grid">
-          <li class="card">
-            <h3>Мужская стрижка</h3>
-            <p>Мытьё головы, стрижка и укладка.</p>
-            <div class="card__meta"><span>45 мин</span><strong>7&nbsp;000&nbsp;₸</strong></div>
+        <ul class="prices">
+          <li class="price">
+            <div class="price__row"><h3>Мужская стрижка</h3><span class="price__dots"></span><strong>7&nbsp;000&nbsp;₸</strong></div>
+            <p>Мытьё головы, стрижка и укладка, 45&nbsp;минут.</p>
           </li>
-          <li class="card">
-            <h3>Стрижка + борода</h3>
-            <p>Полный образ за один визит.</p>
-            <div class="card__meta"><span>1 ч 15 мин</span><strong>11&nbsp;000&nbsp;₸</strong></div>
+          <li class="price">
+            <div class="price__row"><h3>Стрижка и борода</h3><span class="price__dots"></span><strong>11&nbsp;000&nbsp;₸</strong></div>
+            <p>Всё за один визит, 1&nbsp;час 15&nbsp;минут.</p>
           </li>
-          <li class="card">
-            <h3>Оформление бороды</h3>
-            <p>Форма, контуры и уход с маслом.</p>
-            <div class="card__meta"><span>30 мин</span><strong>5&nbsp;000&nbsp;₸</strong></div>
+          <li class="price">
+            <div class="price__row"><h3>Оформление бороды</h3><span class="price__dots"></span><strong>5&nbsp;000&nbsp;₸</strong></div>
+            <p>Форма, контуры и уход с маслом, 30&nbsp;минут.</p>
           </li>
-          <li class="card">
-            <h3>Детская стрижка</h3>
-            <p>Для мальчиков до 12 лет.</p>
-            <div class="card__meta"><span>40 мин</span><strong>5&nbsp;000&nbsp;₸</strong></div>
+          <li class="price">
+            <div class="price__row"><h3>Детская стрижка</h3><span class="price__dots"></span><strong>5&nbsp;000&nbsp;₸</strong></div>
+            <p>Для мальчиков до 12 лет, 40&nbsp;минут.</p>
           </li>
-          <li class="card">
-            <h3>Бритьё опасной бритвой</h3>
-            <p>Горячее полотенце и гладкое бритьё.</p>
-            <div class="card__meta"><span>40 мин</span><strong>6&nbsp;000&nbsp;₸</strong></div>
+          <li class="price">
+            <div class="price__row"><h3>Бритьё опасной бритвой</h3><span class="price__dots"></span><strong>6&nbsp;000&nbsp;₸</strong></div>
+            <p>С горячим полотенцем, 40&nbsp;минут.</p>
           </li>
-          <li class="card">
-            <h3>Камуфляж седины</h3>
-            <p>Естественный цвет без резкой границы.</p>
-            <div class="card__meta"><span>30 мин</span><strong>6&nbsp;000&nbsp;₸</strong></div>
+          <li class="price">
+            <div class="price__row"><h3>Камуфляж седины</h3><span class="price__dots"></span><strong>6&nbsp;000&nbsp;₸</strong></div>
+            <p>Естественный цвет без резкой границы, 30&nbsp;минут.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section section--alt" id="barbers">
+    <section class="section barbers-section" id="barbers">
       <div class="container">
         <h2>Барберы</h2>
-        <ul class="grid">
-          <li class="card barber">
-            <div class="barber__avatar" aria-hidden="true">А</div>
-            <h3>Арман</h3>
-            <p>Опыт 7 лет. Классические стрижки и фейд.</p>
-            <a class="btn btn--outline" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%83%20%D0%90%D1%80%D0%BC%D0%B0%D0%BD%D1%83." target="_blank" rel="noopener">Записаться к Арману</a>
+        <ul class="barbers">
+          <li class="barber">
+            <div class="barber__mirror" aria-hidden="true">А</div>
+            <div>
+              <h3>Арман</h3>
+              <p>Опыт 7 лет. Классические стрижки и фейд.</p>
+            </div>
+            <a class="btn btn--line" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20к%20барберу%20Арману." target="_blank" rel="noopener">Записаться к Арману</a>
           </li>
-          <li class="card barber">
-            <div class="barber__avatar" aria-hidden="true">Д</div>
-            <h3>Данияр</h3>
-            <p>Опыт 5 лет. Борода и бритьё опасной бритвой.</p>
-            <a class="btn btn--outline" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%83%20%D0%94%D0%B0%D0%BD%D0%B8%D1%8F%D1%80%D1%83." target="_blank" rel="noopener">Записаться к Данияру</a>
+          <li class="barber">
+            <div class="barber__mirror" aria-hidden="true">Д</div>
+            <div>
+              <h3>Данияр</h3>
+              <p>Опыт 5 лет. Борода и бритьё опасной бритвой.</p>
+            </div>
+            <a class="btn btn--line" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20к%20барберу%20Данияру." target="_blank" rel="noopener">Записаться к Данияру</a>
           </li>
-          <li class="card barber">
-            <div class="barber__avatar" aria-hidden="true">Т</div>
-            <h3>Тимур</h3>
-            <p>Опыт 4 года. Современные и детские стрижки.</p>
-            <a class="btn btn--outline" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%83%20%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D1%83." target="_blank" rel="noopener">Записаться к Тимуру</a>
+          <li class="barber">
+            <div class="barber__mirror" aria-hidden="true">Т</div>
+            <div>
+              <h3>Тимур</h3>
+              <p>Опыт 4 года. Современные и детские стрижки.</p>
+            </div>
+            <a class="btn btn--line" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20к%20барберу%20Тимуру." target="_blank" rel="noopener">Записаться к Тимуру</a>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="contacts">
+    <section class="section contacts" id="contacts">
       <div class="container">
         <h2>Контакты</h2>
-        <address class="card contacts">
-          <p><span>Адрес</span>г. Астана, пр. Мангилик Ел, 00</p>
-          <p><span>Часы работы</span>Ежедневно 10:00–22:00</p>
-          <p><span>Телефон</span><a href="tel:+77000000000">+7 700 000 00 00</a></p>
-          <a class="btn" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener">Написать в WhatsApp</a>
-        </address>
+        <dl>
+          <dt>Адрес</dt>
+          <dd>г. Астана, пр. Мангилик Ел, 00</dd>
+          <dt>Часы работы</dt>
+          <dd>Ежедневно с 10:00 до 22:00</dd>
+          <dt>Телефон</dt>
+          <dd><a href="tel:+77000000000">+7 700 000 00 00</a></dd>
+        </dl>
+        <a class="btn btn--white" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20стрижку." target="_blank" rel="noopener">Написать в WhatsApp</a>
       </div>
     </section>
   </main>
@@ -121,7 +333,7 @@
     <div class="container">© 2026 Barber Astana</div>
   </footer>
 
-  <a class="whatsapp" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener" aria-label="Записаться в WhatsApp">
+  <a class="whatsapp" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20стрижку." target="_blank" rel="noopener" aria-label="Записаться в WhatsApp">
     <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/>
       <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2.2-1-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1-1-2.2L9 8.5z"/>
