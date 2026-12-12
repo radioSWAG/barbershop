@@ -225,7 +225,7 @@
 
       <section class="summary" id="book" aria-labelledby="book-title">
         <h2 id="book-title"><span class="num">3.</span> Отправьте сообщение</h2>
-        <p class="bubble" id="message" aria-live="polite">Здравствуйте! Хочу записаться: мужская стрижка.</p>
+        <p class="bubble" id="message" aria-live="polite">Здравствуйте! Хочу записаться: мужская стрижка, к любому свободному барберу.</p>
         <p class="total" id="total">7&nbsp;000&nbsp;₸</p>
         <a class="btn js-send" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Написать в WhatsApp</a>
         <noscript>
@@ -277,7 +277,7 @@
         var name = service.getAttribute('data-name');
         var price = service.getAttribute('data-price');
         var to = barber.getAttribute('data-to');
-        var text = 'Здравствуйте! Хочу записаться: ' + name.toLowerCase() + (to ? ', к барберу ' + to : '') + '.';
+        var text = 'Здравствуйте! Хочу записаться: ' + name.toLowerCase() + (to ? ', к барберу ' + to : ', к любому свободному барберу') + '.';
         document.getElementById('message').textContent = text;
         document.getElementById('total').textContent = price;
         document.getElementById('bar-total').textContent = price;
