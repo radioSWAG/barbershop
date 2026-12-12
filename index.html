@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  КАК МЕНЯТЬ ДАННЫЕ (открой файл в любом текстовом редакторе, поиск — Ctrl+F):
+  - Номер WhatsApp: замени везде 77000000000 (только цифры, без + и пробелов).
+  - Телефон для звонка: замени +77000000000 и надпись +7 700 000 00 00.
+  - Адрес: найди «Мангилик Ел».
+  - Цены: найди знак ₸.
+  - Барберы: раздел <section id="barbers">. Имя есть в заголовке, в кнопке и в ссылке WhatsApp.
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barber Astana — барбершоп в Астане</title>
+  <meta name="description" content="Барбершоп в Астане: мужские стрижки, борода, бритьё. Запись в WhatsApp.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top">Barber <span>Astana</span></a>
+      <a class="btn btn--small" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="hero__city">Барбершоп в Астане</p>
+        <h1>Стрижка, которая держит форму</h1>
+        <p class="hero__text">Мужские стрижки, борода и бритьё опасной бритвой. Без очередей — по записи.</p>
+        <a class="btn" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener">Записаться в WhatsApp</a>
+        <p class="hero__address">пр. Мангилик Ел, 00 · ежедневно 10:00–22:00</p>
+        <nav class="hero__nav" aria-label="Разделы страницы">
+          <a href="#services">Услуги</a>
+          <a href="#barbers">Барберы</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2>Услуги и цены</h2>
+        <ul class="grid">
+          <li class="card">
+            <h3>Мужская стрижка</h3>
+            <p>Мытьё головы, стрижка и укладка.</p>
+            <div class="card__meta"><span>45 мин</span><strong>7&nbsp;000&nbsp;₸</strong></div>
+          </li>
+          <li class="card">
+            <h3>Стрижка + борода</h3>
+            <p>Полный образ за один визит.</p>
+            <div class="card__meta"><span>1 ч 15 мин</span><strong>11&nbsp;000&nbsp;₸</strong></div>
+          </li>
+          <li class="card">
+            <h3>Оформление бороды</h3>
+            <p>Форма, контуры и уход с маслом.</p>
+            <div class="card__meta"><span>30 мин</span><strong>5&nbsp;000&nbsp;₸</strong></div>
+          </li>
+          <li class="card">
+            <h3>Детская стрижка</h3>
+            <p>Для мальчиков до 12 лет.</p>
+            <div class="card__meta"><span>40 мин</span><strong>5&nbsp;000&nbsp;₸</strong></div>
+          </li>
+          <li class="card">
+            <h3>Бритьё опасной бритвой</h3>
+            <p>Горячее полотенце и гладкое бритьё.</p>
+            <div class="card__meta"><span>40 мин</span><strong>6&nbsp;000&nbsp;₸</strong></div>
+          </li>
+          <li class="card">
+            <h3>Камуфляж седины</h3>
+            <p>Естественный цвет без резкой границы.</p>
+            <div class="card__meta"><span>30 мин</span><strong>6&nbsp;000&nbsp;₸</strong></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="barbers">
+      <div class="container">
+        <h2>Барберы</h2>
+        <ul class="grid">
+          <li class="card barber">
+            <div class="barber__avatar" aria-hidden="true">А</div>
+            <h3>Арман</h3>
+            <p>Опыт 7 лет. Классические стрижки и фейд.</p>
+            <a class="btn btn--outline" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%83%20%D0%90%D1%80%D0%BC%D0%B0%D0%BD%D1%83." target="_blank" rel="noopener">Записаться к Арману</a>
+          </li>
+          <li class="card barber">
+            <div class="barber__avatar" aria-hidden="true">Д</div>
+            <h3>Данияр</h3>
+            <p>Опыт 5 лет. Борода и бритьё опасной бритвой.</p>
+            <a class="btn btn--outline" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%83%20%D0%94%D0%B0%D0%BD%D0%B8%D1%8F%D1%80%D1%83." target="_blank" rel="noopener">Записаться к Данияру</a>
+          </li>
+          <li class="card barber">
+            <div class="barber__avatar" aria-hidden="true">Т</div>
+            <h3>Тимур</h3>
+            <p>Опыт 4 года. Современные и детские стрижки.</p>
+            <a class="btn btn--outline" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D1%80%D1%83%20%D0%A2%D0%B8%D0%BC%D1%83%D1%80%D1%83." target="_blank" rel="noopener">Записаться к Тимуру</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <address class="card contacts">
+          <p><span>Адрес</span>г. Астана, пр. Мангилик Ел, 00</p>
+          <p><span>Часы работы</span>Ежедневно 10:00–22:00</p>
+          <p><span>Телефон</span><a href="tel:+77000000000">+7 700 000 00 00</a></p>
+          <a class="btn" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 Barber Astana</div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/77000000000?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B8%D0%B6%D0%BA%D1%83." target="_blank" rel="noopener" aria-label="Записаться в WhatsApp">
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/>
+      <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2.2-1-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1-1-2.2L9 8.5z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
