@@ -9,7 +9,8 @@
     в том числе внутри ссылки WhatsApp. Там имя стоит в форме «к Арману».
     %20 в ссылке означает пробел, его не трогай.
     Поменяй и букву в «зеркале» (class="barber__mirror") на первую букву имени.
-  - Цвета: блок :root в начале <style>.
+  - Цвета: светлые в блоке :root в начале <style>, тёмные в блоке :root[data-theme="dark"].
+    Тёмные цвета записаны дважды: меняй их и в блоке @media (prefers-color-scheme: dark).
 -->
 <html lang="ru">
 <head>
@@ -32,6 +33,47 @@
       --line: #c5ced9;
       --display: "Alumni Sans", "Arial Narrow", "Roboto Condensed", sans-serif;
       --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+      /* эти цвета меняются в тёмной теме */
+      --bg: var(--enamel);
+      --surface: var(--white);
+      --text: var(--ink);
+      --muted: var(--slate);
+      --divider: var(--line);
+      --price: var(--red);
+      --mirror: var(--sky);
+      --hero: var(--cobalt);
+      --footer-block: var(--ink);
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1729;
+      --surface: #17223b;
+      --text: #eef2f8;
+      --muted: #a9b6cc;
+      --divider: #34425f;
+      --price: #ff7a70;
+      --mirror: #27396a;
+      --hero: #172f7d;
+      --footer-block: #0a1020;
+      color-scheme: dark;
+    }
+
+    /* запасной вариант, если JavaScript отключён: при изменении цветов меняй и здесь */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg: #0f1729;
+        --surface: #17223b;
+        --text: #eef2f8;
+        --muted: #a9b6cc;
+        --divider: #34425f;
+        --price: #ff7a70;
+        --mirror: #27396a;
+        --hero: #172f7d;
+        --footer-block: #0a1020;
+        color-scheme: dark;
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,15 +81,15 @@
     html { scroll-behavior: smooth; scroll-padding-top: 80px; scroll-padding-bottom: 96px; }
 
     body {
-      background: var(--enamel);
-      color: var(--ink);
+      background: var(--bg);
+      color: var(--text);
       font-family: var(--body);
       line-height: 1.55;
       overflow-wrap: break-word;
     }
 
     a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--price); outline-offset: 3px; }
     .hero a:focus-visible, .contacts a:focus-visible { outline-color: var(--white); }
 
     .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -58,13 +100,13 @@
     h3 { font-size: 1.9rem; }
 
     /* Шапка */
-    .header { position: sticky; top: 0; z-index: 10; background: var(--white); }
+    .header { position: sticky; top: 0; z-index: 10; background: var(--surface); }
     .header .container {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px 12px;
+      gap: 8px;
       padding-top: 10px;
       padding-bottom: 10px;
     }
@@ -73,7 +115,7 @@
       align-items: center;
       min-height: 44px;
       font-family: var(--display);
-      font-size: 1.9rem;
+      font-size: 1.75rem;
       font-weight: 800;
       text-decoration: none;
     }
@@ -91,13 +133,35 @@
       text-align: center;
       text-decoration: none;
     }
-    .btn--red { min-height: 44px; padding: 8px 18px; background: var(--red); color: var(--white); }
+    .btn--red { min-height: 44px; padding: 8px 12px; background: var(--red); color: var(--white); }
     .btn--white { width: 100%; background: var(--white); color: var(--cobalt); }
-    .btn--line { width: 100%; border-color: var(--ink); }
+    .btn--line { width: 100%; border-color: var(--text); }
     .btn:hover { text-decoration: underline; }
 
+    .header__actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+    .theme-toggle {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .theme-toggle[hidden] { display: none; }
+    .theme-toggle:hover { background: var(--bg); }
+    /* в светлой теме видна луна, в тёмной солнце */
+    .theme-toggle .icon-sun, :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+    @media (max-width: 420px) {
+      .logo { width: min-content; line-height: .95; }
+    }
+
     /* Первый экран */
-    .hero { background: var(--cobalt); color: var(--white); padding: 48px 0 40px; }
+    .hero { background: var(--hero); color: var(--white); padding: 48px 0 40px; }
     .hero__text { max-width: 30em; margin: 20px 0 28px; color: var(--sky); font-size: 1.1rem; }
     .hero__info { margin-top: 24px; font-style: normal; color: var(--sky); }
     .hero__nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; }
@@ -107,8 +171,8 @@
     .pole {
       height: 22px;
       overflow: hidden;
-      border-top: 3px solid var(--ink);
-      border-bottom: 3px solid var(--ink);
+      border-top: 3px solid var(--text);
+      border-bottom: 3px solid var(--text);
     }
     .pole::before {
       content: "";
@@ -130,24 +194,25 @@
     .section { padding: 56px 0; }
 
     /* Прейскурант */
-    .prices { list-style: none; border-top: 3px solid var(--ink); }
-    .price { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .prices { list-style: none; border-top: 3px solid var(--text); }
+    .price { padding: 16px 0; border-bottom: 1px solid var(--divider); }
     .price__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 8px; }
-    .price h3 { min-width: 0; }
-    .price__dots { flex: 1; min-width: 12px; margin-bottom: 5px; border-bottom: 3px dotted var(--line); }
+    .price h3 { min-width: 0; font-size: 1.75rem; }
+    .price__tail { display: flex; flex: 1; align-items: flex-end; gap: 8px; }
+    .price__dots { flex: 1; min-width: 12px; margin-bottom: 5px; border-bottom: 3px dotted var(--divider); }
     .price strong {
       font-family: var(--display);
-      font-size: 1.9rem;
+      font-size: 1.75rem;
       font-weight: 800;
       line-height: 1;
-      color: var(--red);
+      color: var(--price);
       white-space: nowrap;
       margin-left: auto;
     }
-    .price p { margin-top: 6px; color: var(--slate); }
+    .price p { margin-top: 6px; color: var(--muted); }
 
     /* Барберы: аватар в форме арочного зеркала */
-    .barbers-section { background: var(--white); }
+    .barbers-section { background: var(--surface); }
     .barbers { display: grid; gap: 40px; list-style: none; }
     .barber {
       display: grid;
@@ -159,18 +224,18 @@
       display: grid;
       place-items: center;
       height: 128px;
-      border: 4px solid var(--ink);
+      border: 4px solid var(--text);
       border-radius: 48px 48px 6px 6px;
-      background: var(--sky);
+      background: var(--mirror);
       font-family: var(--display);
       font-size: 3.6rem;
       font-weight: 800;
     }
-    .barber p { margin-top: 8px; color: var(--slate); }
+    .barber p { margin-top: 8px; color: var(--muted); }
     .barber .btn { grid-column: 1 / -1; }
 
     /* Контакты */
-    .contacts { background: var(--ink); color: var(--white); font-style: normal; }
+    .contacts { background: var(--footer-block); color: var(--white); font-style: normal; }
     .contacts dl { margin-bottom: 28px; }
     .contacts dt { color: var(--sky); font-size: .95rem; }
     .contacts dd { margin-bottom: 16px; font-size: 1.25rem; }
@@ -179,7 +244,7 @@
     /* Подвал: запас снизу, чтобы кнопка WhatsApp ничего не закрывала */
     .footer {
       padding: 24px 0 calc(100px + env(safe-area-inset-bottom, 0px));
-      color: var(--slate);
+      color: var(--muted);
       font-size: .9rem;
     }
 
@@ -222,13 +287,45 @@
       .pole::before { animation: none; }
     }
   </style>
+  <script>
+    // Тема ставится до показа страницы: сохранённый выбор, а если его нет, то как в системе
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      function saved() {
+        try { return localStorage.getItem('theme'); } catch (e) { return null; }
+      }
+      var chosen = saved();
+      function apply() {
+        var theme = chosen === 'dark' || chosen === 'light' ? chosen : (system.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      apply();
+      if (system.addEventListener) system.addEventListener('change', apply);
+      window.toggleTheme = function () {
+        chosen = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', chosen); } catch (e) {}
+        apply();
+      };
+    })();
+  </script>
 </head>
 <body>
 
   <header class="header">
     <div class="container">
       <a class="logo" href="#top">Barber Astana</a>
-      <a class="btn btn--red" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20стрижку." target="_blank" rel="noopener">Записаться</a>
+      <div class="header__actions">
+        <button class="theme-toggle" type="button" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>
+          </svg>
+        </button>
+        <a class="btn btn--red" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20стрижку." target="_blank" rel="noopener">Записаться</a>
+      </div>
     </div>
   </header>
 
@@ -254,27 +351,27 @@
         <h2>Услуги и цены</h2>
         <ul class="prices">
           <li class="price">
-            <div class="price__row"><h3>Мужская стрижка</h3><span class="price__dots"></span><strong>7&nbsp;000&nbsp;₸</strong></div>
+            <div class="price__row"><h3>Мужская стрижка</h3><span class="price__tail"><span class="price__dots"></span><strong>7&nbsp;000&nbsp;₸</strong></span></div>
             <p>Мытьё головы, стрижка и укладка, 45&nbsp;минут.</p>
           </li>
           <li class="price">
-            <div class="price__row"><h3>Стрижка и борода</h3><span class="price__dots"></span><strong>11&nbsp;000&nbsp;₸</strong></div>
+            <div class="price__row"><h3>Стрижка и борода</h3><span class="price__tail"><span class="price__dots"></span><strong>11&nbsp;000&nbsp;₸</strong></span></div>
             <p>Всё за один визит, 1&nbsp;час 15&nbsp;минут.</p>
           </li>
           <li class="price">
-            <div class="price__row"><h3>Оформление бороды</h3><span class="price__dots"></span><strong>5&nbsp;000&nbsp;₸</strong></div>
+            <div class="price__row"><h3>Оформление бороды</h3><span class="price__tail"><span class="price__dots"></span><strong>5&nbsp;000&nbsp;₸</strong></span></div>
             <p>Форма, контуры и уход с маслом, 30&nbsp;минут.</p>
           </li>
           <li class="price">
-            <div class="price__row"><h3>Детская стрижка</h3><span class="price__dots"></span><strong>5&nbsp;000&nbsp;₸</strong></div>
+            <div class="price__row"><h3>Детская стрижка</h3><span class="price__tail"><span class="price__dots"></span><strong>5&nbsp;000&nbsp;₸</strong></span></div>
             <p>Для мальчиков до 12 лет, 40&nbsp;минут.</p>
           </li>
           <li class="price">
-            <div class="price__row"><h3>Бритьё опасной бритвой</h3><span class="price__dots"></span><strong>6&nbsp;000&nbsp;₸</strong></div>
+            <div class="price__row"><h3>Бритьё опасной бритвой</h3><span class="price__tail"><span class="price__dots"></span><strong>6&nbsp;000&nbsp;₸</strong></span></div>
             <p>С горячим полотенцем, 40&nbsp;минут.</p>
           </li>
           <li class="price">
-            <div class="price__row"><h3>Камуфляж седины</h3><span class="price__dots"></span><strong>6&nbsp;000&nbsp;₸</strong></div>
+            <div class="price__row"><h3>Камуфляж седины</h3><span class="price__tail"><span class="price__dots"></span><strong>6&nbsp;000&nbsp;₸</strong></span></div>
             <p>Естественный цвет без резкой границы, 30&nbsp;минут.</p>
           </li>
         </ul>
@@ -339,6 +436,22 @@
       <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2.2-1-1 1c-1.2-.5-2.3-1.6-2.8-2.8l1-1-1-2.2L9 8.5z"/>
     </svg>
   </a>
+
+  <script>
+    (function () {
+      var button = document.querySelector('.theme-toggle');
+      function label() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var text = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        button.setAttribute('aria-label', text);
+        button.title = text;
+      }
+      button.hidden = false;
+      label();
+      button.addEventListener('click', window.toggleTheme);
+      new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+  </script>
 
 </body>
 </html>
