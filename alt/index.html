@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!--
+  ВТОРОЙ ВАРИАНТ ДИЗАЙНА. Основной сайт лежит в ../index.html, они не зависят друг от друга.
+  КАК МЕНЯТЬ ДАННЫЕ (поиск — Ctrl+F):
+  - Номер WhatsApp: замени везде 77000000000. Телефон: +77000000000 и +7 700 000 00 00.
+  - Услуги и цены: блок id="services". У каждой услуги название и цена записаны
+    дважды: в data-name / data-price и в видимом тексте.
+  - Барберы: блок id="barbers". В data-to имя в форме «Арману».
+  - Адрес: найди «Мангилик Ел». Часы: найди «10:00».
+  - Тёмные цвета записаны дважды: :root[data-theme="dark"] и @media (prefers-color-scheme: dark).
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barber Astana — запись в барбершоп в Астане</title>
+  <meta name="description" content="Выберите услугу и барбера, готовое сообщение отправится в WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-8%200%2056%2056%22%3E%3Crect%20x%3D%22-8%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2212%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2211%22%20r%3D%229%22%20fill%3D%22%23c8312b%22/%3E%3Cpath%20d%3D%22M6%206C3%2019%2014%2021%2016%2028M34%206C37%2019%2026%2021%2024%2028%22%20fill%3D%22none%22%20stroke%3D%22%2314213d%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M16%2028H24L28%2052H12Z%22%20fill%3D%22none%22%20stroke%3D%22%2314213d%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M14.7%2036%2024.3%2030%2025.2%2035%2013.8%2041Z%22%20fill%3D%22%23c8312b%22/%3E%3Cpath%20d%3D%22M13%2046%2026%2040%2026.8%2045%2012.2%2051Z%22%20fill%3D%22%2314213d%22/%3E%3Cpath%20d%3D%22M9%2054H31%22%20stroke%3D%22%2314213d%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Prata&display=swap">
+  <style>
+    :root {
+      --green: #14402f;
+      --sand: #efe6d2;
+      --brass: #c99a46;
+      --bg: var(--sand);
+      --surface: #fbf7ec;
+      --text: #1b241f;
+      --muted: #555f56;
+      --line: #cbbd9c;
+      --picked: #14402f;
+      --picked-text: #fbf7ec;
+      --focus: #14402f;
+      --display: "Prata", Georgia, "Times New Roman", serif;
+      --body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0c1d16;
+      --surface: #132b21;
+      --text: #f1e9d6;
+      --muted: #b4bfb2;
+      --line: #35533f;
+      --picked: #efe6d2;
+      --picked-text: #14281f;
+      --focus: #c99a46;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        --bg: #0c1d16;
+        --surface: #132b21;
+        --text: #f1e9d6;
+        --muted: #b4bfb2;
+        --line: #35533f;
+        --picked: #efe6d2;
+        --picked-text: #14281f;
+        --focus: #c99a46;
+        color-scheme: dark;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; scroll-padding-bottom: 110px; }
+    body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.55; overflow-wrap: break-word; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, legend { font-family: var(--display); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+
+    .header, .hero, .contacts { --focus: #c99a46; }
+    .header { position: sticky; top: 0; z-index: 10; background: var(--green); color: #fbf7ec; }
+    .header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+    .logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font-family: var(--display); font-size: 1.25rem; text-decoration: none; }
+    .logo__name { line-height: 1.15; }
+    .theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+    .theme-toggle[hidden], .theme-toggle .icon-sun, :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+    /* Первый экран: вывеска в двойной латунной рамке */
+    .hero { padding: 24px 0 32px; background: var(--green); color: #fbf7ec; text-align: center; }
+    .sign { padding: 40px 16px; border: 4px double var(--brass); border-radius: 140px 140px 8px 8px; }
+    h1 { max-width: 14em; margin: 0 auto 16px; font-size: clamp(2rem, 8vw, 3.8rem); }
+    .sign p { max-width: 30em; margin: 0 auto; color: #d9e0d5; }
+
+    /* Шахматный пол барбершопа */
+    .floor { height: 28px; background: conic-gradient(var(--green) 25%, #efe6d2 0 50%, var(--green) 0 75%, #efe6d2 0) 0 0 / 28px 28px; }
+
+    .booking { padding-top: 40px; padding-bottom: 48px; }
+    fieldset { min-width: 0; margin-bottom: 40px; border: 0; }
+    legend { margin-bottom: 16px; font-size: 1.6rem; }
+    .options { display: grid; gap: 10px; }
+    .option { position: relative; display: block; cursor: pointer; }
+    .option input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .option span.box {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 12px;
+      height: 100%; min-height: 64px; padding: 12px 16px;
+      background: var(--surface); border: 2px solid var(--line); border-radius: 10px;
+    }
+    .option b { font-weight: 600; }
+    .option small { display: block; color: var(--muted); font-size: .9rem; }
+    .option em { margin-left: auto; font-weight: 600; font-style: normal; white-space: nowrap; }
+    .option input:checked + .box { background: var(--picked); border-color: var(--brass); color: var(--picked-text); }
+    .option input:checked + .box small { color: inherit; }
+    .option input:focus-visible + .box { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    @media (forced-colors: active) {
+      .option input:checked + .box { border: 6px double; }
+    }
+
+    /* Готовое сообщение */
+    .summary { padding: 24px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; }
+    .summary h2 { margin-bottom: 16px; font-size: 1.4rem; }
+    .bubble { margin-bottom: 16px; padding: 14px 16px; background: #d9fdd3; color: #13261a; border-radius: 16px 16px 4px 16px; }
+    .total { margin-bottom: 16px; font-size: 1.3rem; font-weight: 600; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 12px 20px; border-radius: 8px;
+      background: var(--brass); color: #1b1608; font-weight: 600; text-align: center; text-decoration: none;
+    }
+    .summary .btn { width: 100%; }
+    .note { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+
+    .contacts { padding: 48px 0; background: var(--green); color: #fbf7ec; }
+    .contacts h2 { margin-bottom: 16px; font-size: 1.8rem; }
+    .contacts address { font-style: normal; }
+    .contacts a { display: inline-flex; align-items: center; min-height: 44px; }
+    footer { padding: 20px 0 calc(110px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: .9rem; }
+
+    /* Панель записи внизу экрана телефона */
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--surface); border-top: 2px solid var(--brass);
+    }
+    .bar p { min-width: 0; line-height: 1.3; font-size: .9rem; }
+    .bar strong { display: block; font-size: 1.1rem; font-weight: 600; }
+    .num { font-family: var(--body); font-weight: 600; }
+    .bar .btn { flex: none; }
+
+    @media (min-width: 600px) {
+      .options--two { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 900px) {
+      .sign { padding: 72px 24px; }
+      .booking { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
+      .summary { position: sticky; top: 96px; }
+      .bar { display: none; }
+      footer { padding-bottom: 24px; }
+    }
+    @media (max-width: 18em) {
+      html { scroll-padding-top: 0; }
+      .header, .bar { position: static; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+  <script>
+    // Тема: сохранённый выбор, а если его нет, то как в системе
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var chosen = null;
+      try { chosen = localStorage.getItem('theme'); } catch (e) {}
+      function apply() {
+        var theme = chosen === 'dark' || chosen === 'light' ? chosen : (system.matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      apply();
+      if (system.addEventListener) system.addEventListener('change', apply);
+      window.toggleTheme = function () {
+        chosen = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', chosen); } catch (e) {}
+        apply();
+      };
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="#top"><svg class="logo__mark" viewBox="0 0 40 56" width="28" height="39" aria-hidden="true"><circle cx="20" cy="11" r="9" fill="var(--brass)"/><path d="M6 6C3 19 14 21 16 28M34 6C37 19 26 21 24 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M16 28H24L28 52H12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.7 36 24.3 30 25.2 35 13.8 41Z" fill="var(--brass)"/><path d="M13 46 26 40 26.8 45 12.2 51Z" fill="currentColor"/><path d="M9 54H31" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="logo__name">Barber Astana</span></a>
+      <button class="theme-toggle" type="button" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="sign">
+          <h1>Запишитесь к барберу за минуту</h1>
+          <p>Барбершоп в Астане, пр. Мангилик Ел, 00. Выберите услугу и мастера, а сообщение мы составим за вас.</p>
+        </div>
+      </div>
+    </section>
+    <div class="floor" aria-hidden="true"></div>
+
+    <div class="wrap booking">
+      <form id="choice" autocomplete="off">
+        <fieldset id="services">
+          <legend><span class="num">1.</span> Что делаем</legend>
+          <div class="options options--two">
+            <label class="option"><input type="radio" name="service" data-name="Мужская стрижка" data-price="7&nbsp;000&nbsp;₸" checked><span class="box"><span><b>Мужская стрижка</b><small>45 минут</small></span><em>7&nbsp;000&nbsp;₸</em></span></label>
+            <label class="option"><input type="radio" name="service" data-name="Стрижка и борода" data-price="11&nbsp;000&nbsp;₸"><span class="box"><span><b>Стрижка и борода</b><small>1 час 15 минут</small></span><em>11&nbsp;000&nbsp;₸</em></span></label>
+            <label class="option"><input type="radio" name="service" data-name="Оформление бороды" data-price="5&nbsp;000&nbsp;₸"><span class="box"><span><b>Оформление бороды</b><small>30 минут</small></span><em>5&nbsp;000&nbsp;₸</em></span></label>
+            <label class="option"><input type="radio" name="service" data-name="Детская стрижка" data-price="5&nbsp;000&nbsp;₸"><span class="box"><span><b>Детская стрижка</b><small>до 12 лет, 40 минут</small></span><em>5&nbsp;000&nbsp;₸</em></span></label>
+            <label class="option"><input type="radio" name="service" data-name="Бритьё опасной бритвой" data-price="6&nbsp;000&nbsp;₸"><span class="box"><span><b>Бритьё опасной бритвой</b><small>40 минут</small></span><em>6&nbsp;000&nbsp;₸</em></span></label>
+            <label class="option"><input type="radio" name="service" data-name="Камуфляж седины" data-price="6&nbsp;000&nbsp;₸"><span class="box"><span><b>Камуфляж седины</b><small>30 минут</small></span><em>6&nbsp;000&nbsp;₸</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset id="barbers">
+          <legend><span class="num">2.</span> К кому</legend>
+          <div class="options options--two">
+            <label class="option"><input type="radio" name="barber" data-to="" checked><span class="box"><span><b>Любой барбер</b><small>кто свободен раньше</small></span></span></label>
+            <label class="option"><input type="radio" name="barber" data-to="Арману"><span class="box"><span><b>Арман</b><small>7 лет, классика и фейд</small></span></span></label>
+            <label class="option"><input type="radio" name="barber" data-to="Данияру"><span class="box"><span><b>Данияр</b><small>5 лет, борода и бритьё</small></span></span></label>
+            <label class="option"><input type="radio" name="barber" data-to="Тимуру"><span class="box"><span><b>Тимур</b><small>4 года, детские стрижки</small></span></span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <section class="summary" id="book" aria-labelledby="book-title">
+        <h2 id="book-title"><span class="num">3.</span> Отправьте сообщение</h2>
+        <p class="bubble" id="message" aria-live="polite">Здравствуйте! Хочу записаться: мужская стрижка.</p>
+        <p class="total" id="total">7&nbsp;000&nbsp;₸</p>
+        <a class="btn js-send" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <noscript>
+          <style>.bubble, .total, .bar p { display: none; }</style>
+          <p>Напишите нам в чате, какая услуга и какой мастер нужны.</p>
+        </noscript>
+        <p class="note">Откроется WhatsApp с готовым текстом. Время согласуете в переписке.</p>
+      </section>
+    </div>
+
+    <section class="contacts">
+      <div class="wrap">
+        <h2>Как нас найти</h2>
+        <address>
+          г. Астана, пр. Мангилик Ел, 00<br>
+          Ежедневно с 10:00 до 22:00<br>
+          <a href="tel:+77000000000">+7 700 000 00 00</a>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 Barber Astana</div></footer>
+
+  <div class="bar">
+    <p><span id="bar-name">Мужская стрижка</span><strong id="bar-total">7&nbsp;000&nbsp;₸</strong></p>
+    <a class="btn js-send" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">В WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var button = document.querySelector('.theme-toggle');
+      function label() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var text = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+        button.setAttribute('aria-label', text);
+        button.title = text;
+      }
+      button.hidden = false;
+      label();
+      button.addEventListener('click', function () { window.toggleTheme(); label(); });
+      new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      // Собираем сообщение из выбранных услуги и барбера. Никуда не сохраняется.
+      var form = document.getElementById('choice');
+      function update() {
+        var service = form.querySelector('input[name="service"]:checked');
+        var barber = form.querySelector('input[name="barber"]:checked');
+        var name = service.getAttribute('data-name');
+        var price = service.getAttribute('data-price');
+        var to = barber.getAttribute('data-to');
+        var text = 'Здравствуйте! Хочу записаться: ' + name.toLowerCase() + (to ? ', к барберу ' + to : '') + '.';
+        document.getElementById('message').textContent = text;
+        document.getElementById('total').textContent = price;
+        document.getElementById('bar-total').textContent = price;
+        document.getElementById('bar-name').textContent = name;
+        var links = document.querySelectorAll('.js-send');
+        for (var i = 0; i < links.length; i++) {
+          links[i].href = 'https://wa.me/77000000000?text=' + encodeURIComponent(text);
+        }
+      }
+      form.addEventListener('change', update);
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+      window.addEventListener('pageshow', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
