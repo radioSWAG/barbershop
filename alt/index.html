@@ -8,9 +8,10 @@
   - Барберы: блок id="barbers". В data-to имя в форме «Арману».
   - Адрес: найди «Мангилик Ел». Часы: найди «10:00».
   - Тёмные цвета записаны дважды: :root[data-theme="dark"] и @media (prefers-color-scheme: dark).
-  - Telegram: t.me/+77000000000 (номер). Instagram: замени https://www.instagram.com/ на адрес профиля.
+  - Telegram: t.me/+77000000000 (номер). Instagram: замени https://www.instagram.com/ на https://ig.me/m/имя_профиля.
   - 2ГИС: сейчас это поиск по улице. Замени ссылку 2gis.kz на ссылку на карточку барбершопа.
   - Фото: папка photos/. Замени файлы на свои (квадратные, те же имена) и убери подпись «Фото для примера».
+    Вместе с фото поменяй описание каждого в alt="..." (блок class="gallery").
     Нынешние с stocksnap.io, лицензия CC0: barber-cutting-O6KYUCUFY4, barbershop-brush-GZP9ZEQPFL,
     hair-cut-ASMG0XOU6M, scissors-comb-A5M4RVGZKE.
 -->
@@ -246,14 +247,15 @@
         <p class="total" id="total">7&nbsp;000&nbsp;₸</p>
         <a class="btn js-send" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Написать в WhatsApp</a>
         <noscript>
-          <style>.bubble, .total, .bar p { display: none; }</style>
+          <style>.bubble, .total, .bar p, .ig-note { display: none; }</style>
           <p>Напишите нам в чате, какая услуга и какой мастер нужны.</p>
         </noscript>
         <p class="social"><span>Или напишите в</span>
-          <a href="https://t.me/+77000000000" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a class="js-tg" href="https://t.me/+77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Telegram</a>
+          <a class="js-ig" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <span class="copied" role="status"></span>
         </p>
-        <p class="note">Откроется WhatsApp с готовым текстом. Время согласуете в переписке.</p>
+        <p class="note">В WhatsApp и Telegram текст подставится сам.<span class="ig-note"> Для Instagram он скопируется: вставьте его в чат.</span> Время согласуете в переписке.</p>
       </section>
     </div>
 
@@ -280,8 +282,9 @@
         </address>
         <a class="btn map" href="https://2gis.kz/astana/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%B8%D0%BA%20%D0%95%D0%BB" target="_blank" rel="noopener">Открыть в 2ГИС</a>
         <p class="social">
-          <a href="https://t.me/+77000000000" target="_blank" rel="noopener">Telegram</a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a class="js-tg" href="https://t.me/+77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Telegram</a>
+          <a class="js-ig" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <span class="copied" role="status"></span>
         </p>
       </div>
     </section>
@@ -310,6 +313,7 @@
 
       // Собираем сообщение из выбранных услуги и барбера. Никуда не сохраняется.
       var form = document.getElementById('choice');
+      var current = '';
       function update() {
         var service = form.querySelector('input[name="service"]:checked');
         var barber = form.querySelector('input[name="barber"]:checked');
@@ -325,11 +329,30 @@
         for (var i = 0; i < links.length; i++) {
           links[i].href = 'https://wa.me/77000000000?text=' + encodeURIComponent(text);
         }
+        var telegram = document.querySelectorAll('.js-tg');
+        for (var j = 0; j < telegram.length; j++) {
+          telegram[j].href = 'https://t.me/+77000000000?text=' + encodeURIComponent(text);
+        }
+        var statuses = document.querySelectorAll('.copied');
+        for (var k = 0; k < statuses.length; k++) statuses[k].textContent = '';
+        current = text;
       }
       form.addEventListener('change', update);
       form.addEventListener('submit', function (e) { e.preventDefault(); });
       window.addEventListener('pageshow', update);
       update();
+
+      // Instagram не принимает текст по ссылке, поэтому копируем его при нажатии
+      Array.prototype.forEach.call(document.querySelectorAll('.js-ig'), function (link) {
+        link.addEventListener('click', function () {
+          var status = link.parentNode.querySelector('.copied');
+          function fail() { status.textContent = 'Не удалось скопировать. Напишите в чате услугу и барбера.'; }
+          if (!navigator.clipboard) { fail(); return; }
+          navigator.clipboard.writeText(current).then(function () {
+            status.textContent = 'Текст скопирован. Вставьте его в чат.';
+          }, fail);
+        });
+      });
     })();
   </script>
 </body>
