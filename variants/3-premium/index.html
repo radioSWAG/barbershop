@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <!--
-  ВТОРОЙ ВАРИАНТ ДИЗАЙНА. Основной сайт лежит в ../index.html, они не зависят друг от друга.
+  ТРЕТИЙ (ПРЕМИУМ) ВАРИАНТ. Папка самостоятельная, от других вариантов не зависит.
   КАК МЕНЯТЬ ДАННЫЕ (поиск — Ctrl+F):
   - Номер WhatsApp: замени везде 77000000000. Телефон: +77000000000 и +7 700 000 00 00.
   - Услуги и цены: блок id="services". У каждой услуги название и цена записаны
     дважды: в data-name / data-price и в видимом тексте.
   - Барберы: блок id="barbers". В data-to имя в форме «Арману».
+    Карточки мастеров: блок class="team". Сейчас это пример: впишите настоящих и уберите пометки «пример».
+  - Отзывы: блок class="reviews". Сейчас это заглушки: вставьте настоящие отзывы и уберите пометки «пример».
+  - Онлайн-запись: найдите «СЮДА ССЫЛКУ НА ОНЛАЙН-ЗАПИСЬ».
+    После подключения удалите или перепишите блок class="online" (там сказано, что запись не подключена).
   - Адрес: найди «Мангилик Ел». Часы: найди «10:00».
   - Тёмные цвета записаны дважды: :root[data-theme="dark"] и @media (prefers-color-scheme: dark).
   - Значки мессенджеров (class="ico"): Simple Icons, лицензия CC0.
@@ -137,8 +141,9 @@
 
     .gallery { padding: 0 0 48px; }
     .gallery h2 { margin-bottom: 16px; font-size: 1.8rem; }
-    .gallery ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; }
-    .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--line); border-radius: 10px; }
+    .gallery ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; list-style: none; }
+    .gallery li { overflow: hidden; border: 2px solid var(--line); border-radius: 10px; }
+    .gallery img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
     .gallery p { margin-top: 10px; color: var(--muted); font-size: .9rem; }
 
     .contacts { padding: 48px 0; background: var(--green); color: #fbf7ec; }
@@ -159,12 +164,46 @@
     .num { font-family: var(--body); font-weight: 600; }
     .bar .btn { flex: none; }
 
+    /* Кнопка онлайн-записи */
+    .header .btn { display: none; min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+    .sign .btn { min-height: 60px; margin-top: 28px; padding: 16px 32px; font-size: 1.15rem; }
+
+    /* Мастера, отзывы, онлайн-запись */
+    .team, .reviews, .online { padding-bottom: 48px; }
+    .team h2, .reviews h2, .online h2 { margin-bottom: 16px; font-size: 1.8rem; }
+    .cards { display: grid; gap: 16px; list-style: none; }
+    .card { padding: 24px 20px; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; }
+    .team .card { text-align: center; }
+    .card h3 { margin: 12px 0 4px; font-size: 1.2rem; font-weight: 600; }
+    .avatar { display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto 12px; border: 4px double var(--brass); border-radius: 50%; font-family: var(--display); font-size: 2.2rem; }
+    .tag { display: inline-block; padding: 2px 10px; border: 1px dashed currentColor; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+    .card blockquote { margin: 12px 0; }
+    .card figcaption { color: var(--muted); font-size: .9rem; }
+    .online-box { padding: 32px 20px; background: var(--surface); border: 4px double var(--brass); border-radius: 16px; text-align: center; }
+    .online-box p { max-width: 32em; margin: 12px auto 20px; }
+
+    /* Анимации работают, только если человек не просил их отключить */
+    @media (prefers-reduced-motion: no-preference) {
+      .sign { animation: rise .8s ease-out both; }
+      .btn { transition: transform .2s, box-shadow .2s; }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+      .option .box { transition: background-color .25s, border-color .25s, color .25s; }
+      .gallery img { transition: transform .5s ease; }
+      .gallery li:hover img { transform: scale(1.05); }
+      /* Класс reveal добавляет скрипт: без него всё видно сразу */
+      .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease-out, transform .7s ease-out; }
+      .reveal.is-visible { opacity: 1; transform: none; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
     @media (min-width: 600px) {
+      .header .btn { display: inline-flex; }
+      .gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .options--two { grid-template-columns: 1fr 1fr; }
     }
     @media (min-width: 900px) {
       .sign { padding: 72px 24px; }
-      .gallery ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .booking { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
       .summary { position: sticky; top: 96px; }
       .bar { display: none; }
@@ -201,6 +240,8 @@
   <header class="header">
     <div class="wrap">
       <a class="logo" href="#top"><svg class="logo__mark" viewBox="0 0 40 56" width="28" height="39" aria-hidden="true"><circle cx="20" cy="11" r="9" fill="var(--brass)"/><path d="M6 6C3 19 14 21 16 28M34 6C37 19 26 21 24 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M16 28H24L28 52H12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.7 36 24.3 30 25.2 35 13.8 41Z" fill="var(--brass)"/><path d="M13 46 26 40 26.8 45 12.2 51Z" fill="currentColor"/><path d="M9 54H31" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span class="logo__name">Barber Astana</span></a>
+      <!-- СЮДА ССЫЛКУ НА ОНЛАЙН-ЗАПИСЬ: замените href="#online" на адрес вашего сервиса -->
+      <a class="btn" href="#online">Онлайн-запись</a>
       <button class="theme-toggle" type="button" hidden>
         <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
@@ -214,6 +255,8 @@
         <div class="sign">
           <h1>Запишитесь к барберу за минуту</h1>
           <p>Барбершоп в Астане, пр. Мангилик Ел, 00. Выберите услугу и мастера, а сообщение мы составим за вас.</p>
+          <!-- СЮДА ССЫЛКУ НА ОНЛАЙН-ЗАПИСЬ: замените href="#online" на адрес вашего сервиса -->
+          <a class="btn" href="#online">Онлайн-запись</a>
         </div>
       </div>
     </section>
@@ -240,6 +283,7 @@
             <label class="option"><input type="radio" name="barber" data-to="Данияру"><span class="box"><span><b>Данияр</b><small>5 лет, борода и бритьё</small></span></span></label>
             <label class="option"><input type="radio" name="barber" data-to="Тимуру"><span class="box"><span><b>Тимур</b><small>4 года, детские стрижки</small></span></span></label>
           </div>
+          <p class="note">Имена и описания мастеров — пример.</p>
         </fieldset>
       </form>
 
@@ -261,6 +305,32 @@
       </section>
     </div>
 
+    <section class="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <h2 id="team-title">Наши мастера</h2>
+        <ul class="cards">
+          <li class="card">
+            <div class="avatar" aria-hidden="true">А</div>
+            <span class="tag">пример</span>
+            <h3>Арман</h3>
+            <p>7 лет, классика и фейд</p>
+          </li>
+          <li class="card">
+            <div class="avatar" aria-hidden="true">Д</div>
+            <span class="tag">пример</span>
+            <h3>Данияр</h3>
+            <p>5 лет, борода и бритьё</p>
+          </li>
+          <li class="card">
+            <div class="avatar" aria-hidden="true">Т</div>
+            <span class="tag">пример</span>
+            <h3>Тимур</h3>
+            <p>4 года, детские стрижки</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section class="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
         <h2 id="gallery-title">Инструменты и работа</h2>
@@ -271,6 +341,46 @@
           <li><img src="photos/scissors.jpg" alt="Ножницы и расчёска крупным планом" width="600" height="600" loading="lazy"></li>
         </ul>
         <p>Фото для примера.</p>
+      </div>
+    </section>
+
+    <section class="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <h2 id="reviews-title">Отзывы</h2>
+        <ul class="cards">
+          <li class="card">
+            <figure>
+              <span class="tag">пример</span>
+              <blockquote><p>Здесь будет текст настоящего отзыва клиента.</p></blockquote>
+              <figcaption>Имя клиента</figcaption>
+            </figure>
+          </li>
+          <li class="card">
+            <figure>
+              <span class="tag">пример</span>
+              <blockquote><p>Здесь будет текст настоящего отзыва клиента.</p></blockquote>
+              <figcaption>Имя клиента</figcaption>
+            </figure>
+          </li>
+          <li class="card">
+            <figure>
+              <span class="tag">пример</span>
+              <blockquote><p>Здесь будет текст настоящего отзыва клиента.</p></blockquote>
+              <figcaption>Имя клиента</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="online" id="online" aria-labelledby="online-title">
+      <div class="wrap">
+        <div class="online-box">
+          <h2 id="online-title">Онлайн-запись</h2>
+          <span class="tag">пример</span>
+          <p>Онлайн-запись пока не подключена. Чтобы записаться, выберите услугу и отправьте нам сообщение.</p>
+          <a class="btn" href="#choice">Записаться сообщением</a>
+        </div>
       </div>
     </section>
 
@@ -354,6 +464,24 @@
             status.textContent = 'Текст скопирован. Вставьте его в чат.';
           }, fail);
         });
+      });
+    })();
+
+    // Плавное появление блоков при прокрутке
+    (function () {
+      var motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (motionOff || !('IntersectionObserver' in window)) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      });
+      var blocks = document.querySelectorAll('.team h2, .gallery h2, .reviews h2, .cards > li, .gallery li, .online-box, .contacts .wrap');
+      Array.prototype.forEach.call(blocks, function (block) {
+        block.classList.add('reveal');
+        observer.observe(block);
       });
     })();
   </script>
