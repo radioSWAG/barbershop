@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  ПРОСТОЙ ВАРИАНТ, дизайн «уличная афиша»: один файл, без фото и скриптов.
+  КАК МЕНЯТЬ ДАННЫЕ (поиск — Ctrl+F):
+  - Номер: замени везде 77000000000 (WhatsApp, Telegram, телефон).
+    Номер на кнопке «Позвонить» записан так: +7&nbsp;700&nbsp;000&nbsp;00&nbsp;00 (&nbsp; — неразрывный пробел).
+  - Услуги и цены: список class="prices".
+  - Адрес: найди «Мангилик Ел». Часы: найди «10:00» (первый экран и контакты).
+  - Цвета: в самом начале <style>, блок :root. Ещё: <meta name="theme-color">, значок вкладки <link rel="icon">
+    и логотип: там цвета вписаны отдельно.
+  - Instagram: замени https://www.instagram.com/ на https://ig.me/m/имя_профиля.
+  - 2ГИС: сейчас это поиск по улице. Замени ссылку 2gis.kz на ссылку на карточку барбершопа.
+-->
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <title>Barber Astana — запись в барбершоп в Астане</title>
+  <meta name="description" content="Услуги, цены, адрес и запись в барбершоп в Астане.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ffd400%22%20d%3D%22M0%200H64V64H0Z%22/%3E%3Cpath%20fill%3D%22%23141517%22%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2012H25L30%2017V27L26%2031L31%2036V47L26%2052H8ZM15%2019V28H22V19ZM15%2035V45H23V35ZM33%2052L38%2012H51L57%2052H50L49%2044H41L40%2052ZM42%2037H48L46%2020H44Z%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Oswald:wght@500;700&display=swap">
+  <style>
+    :root {
+      --bg: #17191c;
+      --text: #f3f1ea;
+      --muted: #b9b8b1;
+      --line: #4a4e55;
+      --yellow: #ffd400;
+      --ink: #141517;
+      --display: "Oswald", "Arial Narrow", sans-serif;
+      --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.5; overflow-wrap: break-word; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    .wrap { max-width: 640px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+    h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.1; text-transform: uppercase; }
+
+    header { padding-top: 24px; padding-bottom: 32px; }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; font-family: var(--display); font-size: 1.4rem; font-weight: 700; text-transform: uppercase; }
+    .logo svg { flex: none; }
+    h1 { font-size: clamp(2.8rem, 14vw, 5rem); line-height: 1.05; }
+    h1 span { display: inline-block; padding: 0 .12em; background: var(--yellow); color: var(--ink); }
+    .hours { margin-top: 20px; font-family: var(--display); font-size: 1.4rem; font-weight: 500; text-transform: uppercase; color: var(--yellow); }
+
+    /* Сигнальная лента */
+    .tape { height: 20px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 20px, var(--ink) 20px 40px); }
+
+    section { padding-top: 40px; }
+    h2 { margin-bottom: 16px; padding-bottom: 8px; border-bottom: 4px solid var(--yellow); font-size: 2rem; }
+
+    .prices { list-style: none; }
+    .prices li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .prices span { min-width: 0; }
+    .prices i { flex: 1; min-width: 8px; border-bottom: 3px dotted currentColor; opacity: .4; }
+    .prices b { font-family: var(--display); font-size: 1.4rem; white-space: nowrap; }
+
+    .buttons { display: grid; gap: 10px; }
+    .btn {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 56px; padding: 12px 20px; border: 2px solid var(--yellow); background: var(--yellow); color: var(--ink);
+      font-family: var(--display); font-size: 1.2rem; font-weight: 700; text-transform: uppercase; text-align: center; text-decoration: none;
+    }
+    .btn--outline { background: transparent; color: var(--text); }
+    .note { margin-top: 12px; color: var(--muted); font-size: .9rem; }
+
+    address { font-style: normal; font-size: 1.15rem; }
+    address p { margin-bottom: 12px; }
+    footer { padding-top: 40px; padding-bottom: 20px; color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <p class="logo"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><path fill="#ffd400" d="M0 0H64V64H0Z"/><path fill="#141517" fill-rule="evenodd" d="M8 12H25L30 17V27L26 31L31 36V47L26 52H8ZM15 19V28H22V19ZM15 35V45H23V35ZM33 52L38 12H51L57 52H50L49 44H41L40 52ZM42 37H48L46 20H44Z"/></svg>Barber Astana</p>
+    <h1>Запишитесь к барберу <span>за минуту</span></h1>
+    <p class="hours">Ежедневно 10:00 – 22:00</p>
+  </header>
+
+  <div class="tape" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section aria-labelledby="services-title">
+      <h2 id="services-title">Услуги и цены</h2>
+      <ul class="prices">
+        <li><span>Мужская стрижка</span><i aria-hidden="true"></i><b>7&nbsp;000&nbsp;₸</b></li>
+        <li><span>Стрижка и борода</span><i aria-hidden="true"></i><b>11&nbsp;000&nbsp;₸</b></li>
+        <li><span>Оформление бороды</span><i aria-hidden="true"></i><b>5&nbsp;000&nbsp;₸</b></li>
+        <li><span>Детская стрижка (до 12 лет)</span><i aria-hidden="true"></i><b>5&nbsp;000&nbsp;₸</b></li>
+        <li><span>Бритьё опасной бритвой</span><i aria-hidden="true"></i><b>6&nbsp;000&nbsp;₸</b></li>
+        <li><span>Камуфляж седины</span><i aria-hidden="true"></i><b>6&nbsp;000&nbsp;₸</b></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="book-title">
+      <h2 id="book-title">Записаться</h2>
+      <div class="buttons">
+        <a class="btn" href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Написать в WhatsApp</a>
+        <a class="btn btn--outline" href="https://t.me/+77000000000?text=Здравствуйте!%20Хочу%20записаться." target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn--outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Написать в Instagram</a>
+        <a class="btn btn--outline" href="tel:+77000000000">Позвонить: +7&nbsp;700&nbsp;000&nbsp;00&nbsp;00</a>
+      </div>
+      <p class="note">В чате напишите, какая услуга нужна и на какое время.</p>
+    </section>
+
+    <section aria-labelledby="contacts-title">
+      <h2 id="contacts-title">Как нас найти</h2>
+      <address>
+        <p>г. Астана, пр. Мангилик Ел, 00<br>Ежедневно с 10:00 до 22:00</p>
+      </address>
+      <a class="btn btn--outline" href="https://2gis.kz/astana/search/%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%B8%D0%BA%20%D0%95%D0%BB" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+    </section>
+  </main>
+
+  <footer class="wrap">© 2026 Barber Astana</footer>
+
+</body>
+</html>
