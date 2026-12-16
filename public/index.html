@@ -29,6 +29,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%23ffd400%22%20d%3D%22M0%200H64V64H0Z%22/%3E%3Cpath%20fill%3D%22%23141517%22%20fill-rule%3D%22evenodd%22%20d%3D%22M8%2012H25L30%2017V27L26%2031L31%2036V47L26%2052H8ZM15%2019V28H22V19ZM15%2035V45H23V35ZM33%2052L38%2012H51L57%2052H50L49%2044H41L40%2052ZM42%2037H48L46%2020H44Z%22/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/golos-text-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/oswald-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/oswald-700-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/golos-text-400-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
     @font-face { font-family: "Golos Text"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/golos-text-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -82,7 +84,6 @@
     .choice { padding-top: 48px; }
     fieldset { min-width: 0; margin-bottom: 48px; border: 0; }
     legend { width: 100%; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 4px solid var(--yellow); }
-    .num { color: var(--yellow); }
     .option { position: relative; display: block; cursor: pointer; }
     .option input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
     .option b { display: block; font-family: var(--display); font-size: 1.35rem; font-weight: 700; line-height: 1.25; text-transform: uppercase; }
@@ -174,17 +175,17 @@
 
     <section class="gallery" aria-label="Инструменты и работа">
       <ul>
-        <li><img src="photos/haircut.webp" alt="Барбер подстригает клиента с расчёской и машинкой" width="400" height="400"></li>
+        <li><img src="photos/haircut.webp" alt="Барбер подстригает клиента с расчёской и машинкой" width="400" height="400" fetchpriority="high"></li>
         <li><img src="photos/tools.webp" alt="Помазок, бритвы и насадки на столе барбера" width="400" height="400"></li>
-        <li><img src="photos/comb.webp" alt="Стрижка ножницами по расчёске" width="400" height="400" loading="lazy"></li>
-        <li><img src="photos/scissors.webp" alt="Ножницы и расчёска крупным планом" width="400" height="400" loading="lazy"></li>
+        <li><img src="photos/comb.webp" alt="Стрижка ножницами по расчёске" width="400" height="400" loading="lazy" decoding="async"></li>
+        <li><img src="photos/scissors.webp" alt="Ножницы и расчёска крупным планом" width="400" height="400" loading="lazy" decoding="async"></li>
       </ul>
       <p class="wrap">Фото для примера.</p>
     </section>
 
     <form class="wrap choice" id="choice" autocomplete="off">
       <fieldset id="services">
-        <legend><span class="num">1.</span> Что делаем</legend>
+        <legend>Что делаем</legend>
         <div class="price">
           <label class="option"><input type="radio" name="service" data-name="Мужская стрижка" data-price="7&nbsp;000&nbsp;₸" checked><span class="box"><span class="name"><b>Мужская стрижка</b><small>45 минут</small></span><i class="dots" aria-hidden="true"></i><em>7&nbsp;000&nbsp;₸</em></span></label>
           <label class="option"><input type="radio" name="service" data-name="Стрижка и борода" data-price="11&nbsp;000&nbsp;₸"><span class="box"><span class="name"><b>Стрижка и борода</b><small>1 час 15 минут</small></span><i class="dots" aria-hidden="true"></i><em>11&nbsp;000&nbsp;₸</em></span></label>
@@ -195,7 +196,7 @@
         </div>
       </fieldset>
       <fieldset id="barbers">
-        <legend><span class="num">2.</span> К кому</legend>
+        <legend>К кому</legend>
         <div class="barbers">
           <label class="option"><input type="radio" name="barber" data-to="" checked><span class="box"><b>Любой барбер</b><small>кто свободен раньше</small></span></label>
           <label class="option"><input type="radio" name="barber" data-to="Арману"><span class="box"><b>Арман</b><small>7 лет, классика и фейд</small></span></label>
